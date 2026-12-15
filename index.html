@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151713">
+  <title>The 200K-Parameter Bounty Bureau</title>
+  <meta name="description" content="Put poidh v3 bounties before a 200,000-parameter model running on Ethereum L1.">
+  <meta property="og:title" content="The 200K-Parameter Bounty Bureau">
+  <meta property="og:description" content="An on-chain experiment for poidh Base Bounty #1601.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tranduy-eth.github.io/poidh-chatevm-protocol-lab/">
+  <meta property="og:image" content="https://tranduy-eth.github.io/poidh-chatevm-protocol-lab/og-bounty-1601.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The 200K-Parameter Bounty Bureau, ChatEVM on Ethereum L1, and poidh v3">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The 200K-Parameter Bounty Bureau">
+  <meta name="twitter:image" content="https://tranduy-eth.github.io/poidh-chatevm-protocol-lab/og-bounty-1601.png">
+  <meta name="twitter:image:alt" content="The 200K-Parameter Bounty Bureau, ChatEVM on Ethereum L1, and poidh v3">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/config.js" defer></script>
+  <script src="./vendor/merges.js" defer></script>
+  <script src="./vendor/tok.js" defer></script>
+  <script src="./vendor/abi.js" defer></script>
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workbench">Skip to workbench</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">▦</span> BOUNTY<span class="brand-end"> BUREAU</span></a>
+      <div class="top-right">
+        <span id="model-status" class="network" role="status"><i></i><span>Connecting to Ethereum L1…</span></span>
+        <button class="bare" type="button" data-dialog="rpc-dialog">RPC <span aria-hidden="true">↗</span></button>
+        <button class="bare" type="button" data-dialog="about-dialog">About <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <a class="eyebrow bounty-link" href="https://poidh.xyz/base/bounty/1601"><span aria-hidden="true">◆</span> POIDH BASE BOUNTY #1601 <span aria-hidden="true">↗</span></a>
+        <h1 id="title">The <span>200K</span>-Parameter<br>Bounty Bureau<span class="period">.</span></h1>
+        <p>A tiny neural network on Ethereum judges claims, dreams up new bounties, and critiques proof NFTs.</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <canvas id="model-art" width="420" height="256"></canvas>
+        <span class="graphic-label top-label">CHATEVM / ETHEREUM L1</span>
+        <span class="graphic-label bottom-label">0x3165…c6d0</span>
+        <span class="graphic-corner corner-a"></span><span class="graphic-corner corner-b"></span>
+      </div>
+    </section>
+
+    <div class="metrics" aria-label="ChatEVM model specifications">
+      <div><span>PARAMETERS</span><strong id="stat-params">200,000</strong></div>
+      <div><span>LAYERS</span><strong id="stat-layers">4</strong></div>
+      <div><span>WIDTH</span><strong id="stat-width">64</strong></div>
+      <div><span>VOCABULARY</span><strong id="stat-vocab">512</strong></div>
+      <div><span>WEIGHTS</span><strong id="stat-weights">INT4</strong></div>
+      <div><span>L1 LATENCY</span><strong id="stat-latency">—</strong></div>
+    </div>
+
+    <section id="workbench" aria-label="Bureau workbench">
+      <nav class="tabs" aria-label="Bureau modes" role="tablist">
+        <button id="tab-tribunal" class="tab" type="button" role="tab" aria-selected="true" aria-controls="tribunal"><span class="tab-mark" aria-hidden="true">⇄</span><span>Tribunal<small>Review bounty claims</small></span></button>
+        <button id="tab-forge" class="tab" type="button" role="tab" aria-selected="false" aria-controls="forge" tabindex="-1"><span class="tab-mark" aria-hidden="true">✳</span><span>Bounty Forge<small>Generate a bounty</small></span></button>
+        <button id="tab-critic" class="tab" type="button" role="tab" aria-selected="false" aria-controls="critic" tabindex="-1"><span class="tab-mark" aria-hidden="true">▧</span><span>NFT Art Critic<small>Critique proof NFTs</small></span></button>
+      </nav>
+      <div class="desk">
+        <div class="modes">
+          <section class="panel mode" id="tribunal" role="tabpanel" aria-labelledby="tab-tribunal">
+            <header class="panel-head"><h2>Revisionist Bounty Tribunal</h2><p>Compare the human winner with a verdict from ChatEVM.</p></header>
+            <form id="tribunal-form">
+              <div class="form-row">
+                <label>Chain<select class="chain-select" name="chain"></select></label>
+                <label class="stretch">Bounty URL or frontend ID<input name="bounty" value="1601" placeholder="1601 or https://poidh.xyz/base/bounty/1601" required></label>
+              </div>
+              <div class="chips" aria-label="Bounty presets">
+                <button type="button" class="chip" data-bounty="1601" aria-pressed="true">Base #1601</button>
+                <button type="button" class="chip" data-bounty="1586" aria-pressed="false">#1586</button>
+                <button type="button" class="chip" data-bounty="1588" aria-pressed="false">#1588</button>
+                <button type="button" class="chip" data-bounty="1575" aria-pressed="false">#1575</button>
+              </div>
+              <div class="actions">
+                <button class="primary" type="submit">Run tribunal <span aria-hidden="true">→</span></button>
+                <button class="secondary" id="scan" type="button">Scan latest Base bounties</button>
+                <button class="bare" id="tribunal-cancel" type="button" hidden>Cancel</button>
+              </div>
+            </form>
+            <p class="notice" id="scan-status" role="status" hidden></p><div id="scan-results" class="scan-list" hidden></div>
+            <p class="notice" id="tribunal-status" role="status" hidden></p><div id="case-file" class="result"></div>
+          </section>
+
+          <section class="panel mode" id="forge" role="tabpanel" aria-labelledby="tab-forge" hidden>
+            <header class="panel-head"><h2>Autonomous Hallucinated Bounty Forge</h2><p>Give ChatEVM an idea. Edit the resulting photo challenge before funding it.</p></header>
+            <form id="forge-form">
+              <label>Creative prompt<input id="forge-prompt" name="prompt" value="invent a quest for a moon goblin" required></label>
+              <div class="chips" aria-label="Creative prompt presets">
+                <button class="chip" type="button" data-prompt="invent a quest for a moon goblin" aria-pressed="true">Moon goblin</button>
+                <button class="chip" type="button" data-prompt="find a ghost in the city" aria-pressed="false">City ghost</button>
+                <button class="chip" type="button" data-prompt="a potato needs a holiday" aria-pressed="false">Potato holiday</button>
+              </div>
+              <label>Replay seed <span class="muted">(optional)</span><input name="seed" class="mono" placeholder="0x…"></label>
+              <div class="actions"><button class="primary" type="submit">Generate draft <span aria-hidden="true">→</span></button></div>
+            </form>
+            <p id="forge-status" class="notice" role="status" hidden></p><div id="forge-output" class="result"></div>
+            <form id="deploy-form" class="result" hidden>
+              <h3>Fund the bounty</h3>
+              <label>Title<input name="title" required></label>
+              <label>Specification<textarea name="description" rows="5" required></textarea></label>
+              <div class="form-row funding">
+                <label>Chain<select class="chain-select" name="chain"></select></label>
+                <label>Type<select name="type"><option value="open">Open</option><option value="solo">Solo</option></select></label>
+                <label class="stretch">Funding (ETH)<input name="amount" value="0.001" inputmode="decimal" required></label>
+              </div>
+              <details class="data-drawer" open><summary>Transaction preview</summary><pre id="tx-preview"></pre></details>
+              <div class="actions"><button id="send" type="submit" class="primary">Review in wallet <span aria-hidden="true">→</span></button></div>
+              <p id="wallet-status" class="notice" role="status" hidden></p>
+            </form>
+          </section>
+
+          <section class="panel mode" id="critic" role="tabpanel" aria-labelledby="tab-critic" hidden>
+            <header class="panel-head"><h2>On-Chain Claim NFT Art Critic</h2><p>View the proof NFT and ask ChatEVM for its take on the claim’s text.</p></header>
+            <form id="nft-form">
+              <div class="form-row">
+                <label>Chain<select class="chain-select" name="chain"></select></label>
+                <label class="stretch">Claim NFT token ID<input name="token" inputmode="numeric" placeholder="On-chain claim ID" required></label>
+              </div>
+              <div class="actions">
+                <button class="primary" type="submit">Load proof NFT <span aria-hidden="true">→</span></button>
+                <button class="secondary" id="featured-nft" type="button">Find a #1601 proof</button>
+              </div>
+            </form>
+            <p id="nft-status" class="notice" role="status" hidden></p><div id="nft-output" class="result"></div>
+            <form id="critic-form" class="result" hidden>
+              <label>Critique prompt<input name="prompt" required></label>
+              <label>Replay seed <span class="muted">(optional)</span><input class="mono" name="seed" placeholder="0x…"></label>
+              <div class="actions"><button type="submit" class="primary">Run critique on L1 <span aria-hidden="true">→</span></button></div>
+            </form>
+            <p id="critic-status" class="notice" role="status" hidden></p><div id="critic-output" class="result"></div>
+          </section>
+        </div>
+
+        <aside class="panel inspector" aria-labelledby="inspector-title">
+          <div class="inspector-top"><span class="eyebrow">CHATEVM INPUT</span><span class="live-dot" aria-hidden="true"></span></div>
+          <h2 id="inspector-title">BPE Inspector</h2>
+          <label for="inspector-input">Prompt to inspect</label>
+          <textarea id="inspector-input" rows="2">pics or it didn't happen</textarea>
+          <div class="token-meta"><span id="token-count"></span><span id="byte-count"></span></div>
+          <div id="token-pills" class="token-pills" aria-label="Token IDs and text"></div>
+          <dl class="prompt-details">
+            <dt>Sanitized</dt><dd id="sanitized"></dd>
+            <dt>Sent to L1</dt><dd id="wire-prompt"></dd>
+          </dl>
+          <p id="token-limit" class="muted hint"></p>
+          <details class="data-drawer model-card"><summary>Live model card</summary><pre id="card-data">Waiting for card()…</pre></details>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span class="footer-brand">▦ BOUNTY BUREAU</span>
+    <div class="links">
+      <a href="https://chatevm.abxfs.app">ChatEVM by @RyleyOh · ryley-o.eth</a>
+      <a href="https://chatevm.abxfs.app/paper/ChatEVM_whitepaper.pdf">Whitepaper</a>
+      <a href="https://etherscan.io/address/0x3165ad535cfde975687fcb1999a7b6f8e9b1c6d0">Etherscan</a>
+      <a href="https://poidh.xyz">poidh</a>
+      <a href="https://docs.poidh.xyz">Docs</a>
+      <a href="https://poidh.xyz/base/bounty/1601">Bounty #1601</a>
+      <a href="https://basescan.org/address/0x5555Fa783936C260f77385b4E153B9725feF1719">Basescan</a>
+    </div>
+  </footer>
+
+  <dialog id="rpc-dialog">
+    <div class="dialog-head"><h2>Ethereum L1 RPC</h2><form method="dialog"><button class="bare" aria-label="Close">✕</button></form></div>
+    <form id="rpc-form">
+      <label>Custom HTTPS endpoint<input name="url" placeholder="https://…" autocomplete="off" spellcheck="false"></label>
+      <p class="muted hint">Leave blank to use PublicNode, dRPC, and MEV Blocker. A custom endpoint is tried first.</p>
+      <div class="actions"><button type="submit" class="primary">Save and reconnect</button></div>
+      <p id="rpc-status" class="notice" role="status" hidden></p>
+    </form>
+  </dialog>
+
+  <dialog id="about-dialog">
+    <div class="dialog-head"><h2>About the Bureau</h2><form method="dialog"><button class="bare" aria-label="Close">✕</button></form></div>
+    <p>Built for <a href="https://poidh.xyz/base/bounty/1601">poidh Base Bounty #1601</a>. The Bureau reads the contracts directly from your browser.</p>
+    <h3>ChatEVM by @RyleyOh · ryley-o.eth</h3>
+    <p>A 200,000-parameter language model running on Ethereum L1. <a href="https://chatevm.abxfs.app">Project</a> · <a href="https://chatevm.abxfs.app/paper/ChatEVM_whitepaper.pdf">Whitepaper</a> · <a href="https://etherscan.io/address/0x3165ad535cfde975687fcb1999a7b6f8e9b1c6d0">Etherscan</a></p>
+    <h3>poidh · pics or it didn't happen</h3>
+    <p>On-chain bounties and claim proof NFTs. <a href="https://poidh.xyz">Project</a> · <a href="https://docs.poidh.xyz">Docs</a> · <a href="https://poidh.xyz/base/bounty/1601">Bounty #1601</a> · <a href="https://basescan.org/address/0x5555Fa783936C260f77385b4E153B9725feF1719">Basescan</a></p>
+    <details class="data-drawer">
+      <summary>NONCE model exchanges</summary>
+      <form id="nonce-form">
+        <div class="actions"><button type="button" class="secondary" id="mint-count">Read total minted</button></div>
+        <label>NONCE token ID<input name="id" inputmode="numeric" required></label>
+        <div class="actions"><button type="submit" class="secondary">Read exchange</button></div>
+      </form>
+      <pre id="nonce-result" role="status" hidden></pre>
+    </details>
+  </dialog>
+  <noscript><p class="wrap">Enable JavaScript to read the contracts and use the Bureau.</p></noscript>
+</body>
+</html>
